@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check repository hygiene (no binaries, keys, or secrets)
+        run: |
+          forbidden=$(git ls-files | grep -E '(\.apk$|\.keystore$|\.jks$|headunit\.crt$|headunit\.key$|^analysis/|^vendor-sdk/|^local\.properties$)' || true)
+          if [ -n "$forbidden" ]; then
+            echo "Forbidden binary, key, or local file tracked in git:"
+            echo "$forbidden"
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run vendor SDK packaging & invariant unit tests
+        run: python3 -m unittest discover -s tools/tests -v
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform 33 and build-tools 36.0.0
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-33" "build-tools;36.0.0"
+
+      - name: Run APK-free Android host unit tests
+        run: ./gradlew :app:testDebugUnitTest -Pwuling.noVendorSdk=true --no-daemon --stacktrace
+
+      - name: Verify APK-free mode blocks incomplete APK assembly
+        run: |
+          if ./gradlew :app:assembleDebug -Pwuling.noVendorSdk=true --no-daemon; then
+            echo "Expected assembleDebug to fail fast under -Pwuling.noVendorSdk=true"
+            exit 1
+          fi

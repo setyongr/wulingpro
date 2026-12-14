@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Independent host for the PATEO/QingLink SDK extracted from My WULING+ 3.1.4.
+  No com.yonyou.cip.sgmw activity, application, service, receiver or provider
+  is declared here. The SDK's own components and literal action names are kept.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Account, TSP and vehicle connectivity. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
+
+    <!-- Bluetooth key and phone/projection state. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Background SDK services, notifications and projection. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.SYSTEM_OVERLAY_WINDOW" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+    <uses-permission android:name="android.permission.BROADCAST_STICKY" />
+    <uses-permission android:name="android.permission.RECEIVE_USER_PRESENT" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.LAUNCH_APP" />
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS" />
+    <uses-permission android:name="android.permission.READ_LOGS" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+
+    <!-- Media used by the SDK's community/cast surfaces. -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.MANAGE_ACCOUNTS" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.AUTHENTICATE_ACCOUNTS" />
+    <uses-permission android:name="android.permission.USE_CREDENTIALS" />
+
+    <uses-permission android:name="dev.wuling.essentials.permission.BIND_BLE_SERVICE" />
+    <uses-permission android:name="dev.wuling.essentials.permission.RECORD_FOREGROUND_SERVICE" />
+
+    <!-- PATEO vehicle-system permissions. These are requested, never bypassed. -->
+    <uses-permission android:name="com.pateo.app.permission.BIND_BLE_SERVICE" />
+    <uses-permission android:name="com.pateo.app.permission.RECORD_FOREGROUND_SERVICE" />
+    <uses-permission android:name="com.pateo.app.permission.ARIEL_OUTSIDE_SERVICE" />
+    <uses-permission android:name="com.pateo.app.permission.RADAR_RECEIVER" />
+
+    <!-- Request the vehicle-system permissions by their original names, but do
+         not declare/own them: the original Wuling package and the PATEO system
+         define them. Declaring them here would make the two APKs collide on
+         INSTALL_FAILED_DUPLICATE_PERMISSION. Our own internal same-UID services
+         use app-namespaced signature permissions below. -->
+    <permission
+        android:name="dev.wuling.essentials.permission.BIND_BLE_SERVICE"
+        android:protectionLevel="signature" />
+    <permission
+        android:name="dev.wuling.essentials.permission.RECORD_FOREGROUND_SERVICE"
+        android:protectionLevel="signature" />
+
+    <uses-feature android:name="android.hardware.usb.accessory" android:required="false" />
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+
+    <queries>
+        <package android:name="com.google.android.gms" />
+        <package android:name="com.google.android.apps.maps" />
+        <package android:name="com.google.android.projection.gearhead" />
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <application
+        android:name="dev.wuling.essentials.EssentialsApplication"
+        android:allowBackup="false"
+        android:allowClearUserData="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:fullBackupContent="false"
+        android:label="@string/essentials_app_name"
+        android:largeHeap="true"
+        android:requestLegacyExternalStorage="true"
+        android:resizeableActivity="false"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:usesCleartextTraffic="true">
+
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".aa.AaPreviewActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+
+        <service
+            android:name=".aa.AaBridgeService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback|microphone" />
+
+
+        <!-- General Play-services resolution may still be used by SDK dependencies. -->
+        <activity
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- PATEO/QingLink SDK application surfaces. -->
+        <activity android:name="com.qinggan.app.arielapp.ui.main.MainActivity"
+            android:theme="@style/ArielTheme"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard">
+            <intent-filter>
+                <action android:name="com.pateo.sdk.ACTION_IOV_START_PSM" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.qinggan.app.arielapp.capability.permission.ui.PChatPermissionRationale"
+            android:theme="@style/ArielTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.main.UsbReceiverActivity"
+            android:theme="@style/TransparentTheme"
+            android:exported="true"
+            android:launchMode="singleInstance">
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_ACCESSORY_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_ACCESSORY_ATTACHED"
+                android:resource="@xml/accessory_filter_sdk" />
+        </activity>
+        <activity android:name="com.qinggan.app.arielapp.capability.scan.IovCaptureActivity"
+            android:theme="@style/ArielTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.login.LoginActivity"
+            android:theme="@style/ArielTheme"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.qinggan.app.arielapp.user.activity.LoginActivity" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.qinggan.app.arielapp.ui.pin.AddPinActivity"
+            android:theme="@style/ArielTheme"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateAlwaysVisible" />
+        <activity android:name="com.qinggan.app.arielapp.ui.pin.VerifyPinActivity"
+            android:theme="@style/ArielTheme"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="stateAlwaysVisible" />
+        <activity android:name="com.qinggan.app.arielapp.ui.pin.FindBackPinActivity"
+            android:theme="@style/ArielTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.settings.UserAgreementActivity"
+            android:theme="@style/ArielTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.settings.SettingsActivity"
+            android:theme="@style/ArielTheme"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="pateo.intent.action.SettingsUI" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.qinggan.app.arielapp.ui.bluekey.KeyManagerActivity"
+            android:theme="@style/ArielTheme"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.qinggan.app.arielapp.ui.bluekey.LendKeyActivity"
+            android:theme="@style/ArielTheme"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.qinggan.app.arielapp.ui.bluekey.KeyPermissionActivity"
+            android:theme="@style/ArielTheme"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.qinggan.app.arielapp.ui.bluekey.KeyCarOwnerActivity"
+            android:theme="@style/ArielTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.bluekey.KeyAuthPopActivity"
+            android:theme="@style/ArielPopup"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation" />
+        <activity android:name="com.qinggan.app.arielapp.ui.bluekey.KeyNormalInfoActivity"
+            android:theme="@style/ArielPopup"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation" />
+        <activity android:name="com.qinggan.app.arielapp.ui.bluekey.KeyRequestActivity"
+            android:label="@string/essentials_app_name"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation" />
+        <activity android:name="com.qinggan.app.arielapp.ui.main.VersionUpgradeNewActivity"
+            android:theme="@style/ArielTheme"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.qinggan.app.arielapp.capability.cast.virtualapp.pchat.PChatTransparentTmpActivity"
+            android:theme="@style/TransparentTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.iov.CarCenterActivity"
+            android:theme="@style/ArielTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.iov.BindVehicleActivity"
+            android:theme="@style/ArielTheme"
+            android:configChanges="orientation" />
+        <activity android:name="com.qinggan.app.arielapp.ui.iov.BindCarSuccessActivity"
+            android:theme="@style/ArielTheme"
+            android:configChanges="orientation" />
+        <activity android:name="com.qinggan.app.arielapp.ui.iov.BindCarMethodActivity"
+            android:theme="@style/ArielTheme"
+            android:configChanges="orientation" />
+        <activity android:name="com.qinggan.app.arielapp.ui.iov.ReserveAcActivity"
+            android:theme="@style/ArielTheme"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.qinggan.app.arielapp.ui.iov.AirControlActivity"
+            android:theme="@style/ArielTheme"
+            android:screenOrientation="portrait" />
+        <activity android:name="com.qinggan.app.arielapp.ui.iov.ReserveChargingActivity"
+            android:theme="@style/ArielTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.cast.CastLockActivity"
+            android:theme="@style/ArielTheme"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|screenLayout|orientation" />
+        <activity android:name="com.qinggan.app.arielapp.ui.cast.p2p.WifiConnectActivity"
+            android:theme="@style/ArielTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.cast.p2p.CastWifiP2pActivity"
+            android:theme="@style/ArielTheme.SlideFloat.Bottom"
+            android:launchMode="singleTop" />
+        <activity android:name="com.qinggan.app.arielapp.ui.wallpaper.WallpaperSetupActivity"
+            android:theme="@style/ArielTheme" />
+        <activity android:name="com.qinggan.app.arielapp.ui.wallpaper.WallpaperGallery"
+            android:theme="@style/ArielTheme"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.PICK" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.qinggan.virtualclick.activity.TransparentTmpActivity"
+            android:theme="@style/TransparentTheme"
+            android:launchMode="singleInstance" />
+        <activity android:name="com.qinggan.bluekey.ui.BlueKeyLockActivity"
+            android:theme="@style/MyDialogStyleBottom"
+            android:label="@string/essentials_app_name"
+            android:exported="false"
+            android:process=":ble"
+            android:launchMode="singleInstance"
+            android:configChanges="orientation" />
+
+        <!-- SDK services. Internal same-UID services drop PATEO signature
+             requirements; they remain unexported, so this is not an auth bypass. -->
+        <service android:name="com.qinggan.app.arielapp.NotificationMonitorService"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <service android:name="com.qinggan.app.arielapp.capability.cast.vendor.ArielRecordingService"
+            android:permission="dev.wuling.essentials.permission.RECORD_FOREGROUND_SERVICE"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection">
+            <intent-filter>
+                <action android:name="com.qinggan.app.cast.MEDIA_PROJECTION" />
+            </intent-filter>
+        </service>
+        <service android:name="com.qinggan.virtualclick.PateoAccessibilityService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+        <service android:name="com.qinggan.keepalive.lib.CapacityService"
+            android:enabled="true"
+            android:exported="true"
+            android:process=":ble">
+            <intent-filter android:priority="1000">
+                <action android:name="com.qinggan.keepalive.CapacityService" />
+            </intent-filter>
+        </service>
+        <service android:name="com.qinggan.keepalive.lib.GuardService"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter android:priority="1000">
+                <action android:name="com.qinggan.keepalive.GuardService" />
+            </intent-filter>
+        </service>
+        <service android:name="com.qinggan.keepalive.lib.GuardJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <service android:name="com.qinggan.mobile.tsp.mqtt.QGMqttService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.qinggan.mobile.tsp.action.QGMqttService" />
+            </intent-filter>
+        </service>
+        <service android:name="com.qinggan.mobile.proxy.HttpProxyService" />
+        <service android:name="com.qinggan.qinglink.QingLinkService"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.qinggan.qinglink.QINGLINK" />
+                <action android:name="com.qinggan.qinglink.USB_CONNECT" />
+                <action android:name="com.qinggan.qinglink.hu.CAST" />
+                <action android:name="com.qinggan.qinglink.hu.BUTTON" />
+                <action android:name="com.qinggan.qinglink.hu.CANBUS" />
+                <action android:name="com.qinggan.qinglink.hu.HOTWORD" />
+                <action android:name="com.qinggan.qinglink.hu.RADAR" />
+                <action android:name="com.qinggan.qinglink.hu.RADIO" />
+                <action android:name="com.qinggan.qinglink.hu.SYSTEMEVENT" />
+                <action android:name="com.qinggan.qinglink.hu.TOUCH" />
+                <action android:name="com.qinggan.qinglink.hu.VIDEO" />
+                <action android:name="com.qinggan.qinglink.hu.VOICE" />
+                <action android:name="com.qinggan.qinglink.hu.VOLUME" />
+                <action android:name="com.qinggan.qinglink.hu.OPERATOR" />
+                <action android:name="com.qinggan.qinglink.hu.BLUETOOTHHEADSET" />
+                <action android:name="com.qinggan.qinglink.hu.MICPHONEMODE" />
+                <action android:name="com.qinggan.qinglink.hu.SYNCHRONIZATION" />
+                <action android:name="com.qinggan.qinglink.hu.LOCATION" />
+                <action android:name="com.qinggan.qinglink.hu.BACKLIGHT" />
+                <action android:name="com.qinggan.qinglink.hu.SYSTEMSTATUS" />
+                <action android:name="com.qinggan.qinglink.hu.INPUTMETHOD" />
+                <action android:name="com.qinggan.qinglink.md.CAST" />
+                <action android:name="com.qinggan.qinglink.md.BUTTON" />
+                <action android:name="com.qinggan.qinglink.md.CANBUS" />
+                <action android:name="com.qinggan.qinglink.md.HOTWORD" />
+                <action android:name="com.qinggan.qinglink.md.RADAR" />
+                <action android:name="com.qinggan.qinglink.md.RADIO" />
+                <action android:name="com.qinggan.qinglink.md.SYSTEMEVENT" />
+                <action android:name="com.qinggan.qinglink.md.TOUCH" />
+                <action android:name="com.qinggan.qinglink.md.VIDEO" />
+                <action android:name="com.qinggan.qinglink.md.VOICE" />
+                <action android:name="com.qinggan.qinglink.md.VOLUME" />
+                <action android:name="com.qinggan.qinglink.md.OPERATOR" />
+                <action android:name="com.qinggan.qinglink.md.BLUETOOTHHEADSET" />
+                <action android:name="com.qinggan.qinglink.md.MICPHONEMODE" />
+                <action android:name="com.qinggan.qinglink.md.TOUCHSTREAM" />
+                <action android:name="com.qinggan.qinglink.md.SYNCHRONIZATION" />
+                <action android:name="com.qinggan.qinglink.md.LOCATION" />
+                <action android:name="com.qinggan.qinglink.md.BACKLIGHT" />
+                <action android:name="com.qinggan.qinglink.md.SYSTEMSTATUS" />
+                <action android:name="com.qinggan.qinglink.md.INPUTMETHOD" />
+                <action android:name="com.qinggan.qinglink.transproxy" />
+                <action android:name="com.qinggan.qinglink.CONNECT" />
+                <action android:name="com.qinggan.qinglink.FILETRANSFER" />
+                <action android:name="com.qinggan.qinglink.BROADCAST" />
+                <action android:name="com.qinggan.qinglink.LINKCONTROL" />
+                <action android:name="com.qinggan.qinglink.QINGLINKREQUEST" />
+                <action android:name="com.qinggan.qinglink.hu.CASTDISPLAY" />
+                <action android:name="com.qinggan.qinglink.hu.AUDIO" />
+                <action android:name="com.qinggan.qinglink.md.AUDIO" />
+                <action android:name="com.qinggan.qinglink.hu.LOCALMUSIC" />
+                <action android:name="com.qinggan.qinglink.md.LOCALMUSIC" />
+                <action android:name="com.qinggan.qinglink.hu.ANCS" />
+                <action android:name="com.qinggan.qinglink.md.ANCS" />
+                <action android:name="com.qinggan.qinglink.hu.PROXYCLIENT" />
+                <action android:name="com.qinggan.qinglink.GROUPCAST" />
+            </intent-filter>
+        </service>
+        <service android:name="com.qinggan.bluekey.service.BlueKeyService"
+            android:permission="dev.wuling.essentials.permission.BIND_BLE_SERVICE"
+            android:enabled="true"
+            android:exported="false"
+            android:process=":ble"
+            android:foregroundServiceType="location">
+            <intent-filter>
+                <action android:name="com.pateo.app.ACTION_BIND_BLE_SERVICE" />
+            </intent-filter>
+        </service>
+
+        <provider
+            android:name="com.qinggan.app.arielapp.ArielFileProvider"
+            android:authorities="dev.wuling.essentials.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/accessory_filter_sdk" />
+        </provider>
+    </application>
+</manifest>

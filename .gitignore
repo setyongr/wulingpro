@@ -1,0 +1,25 @@
+# Local proprietary input, private device evidence and build outputs
+*.apk
+*.apk.idsig
+analysis/
+build/
+dist/
+tools/cache/
+*.jks
+*.keystore
+__pycache__/
+*.pyc
+.DS_Store
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.idea/
+*.iml
+app/src/main/assets/aa/headunit.crt
+app/src/main/assets/aa/headunit.key
+vendor-sdk/
+*.pcap
+*.pcapng
+*.log
+*.hprof

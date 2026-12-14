@@ -1,0 +1,38 @@
+Wuling Essentials — Third-Party Notices and Boundary
+
+1. GNU General Public License v3.0 (GPL-3.0) Components
+-------------------------------------------------------
+The Android Auto receiver engine under `app/src/main/java/dev/wuling/essentials/aa/`
+was adapted from:
+
+  - AA-Bridge (https://github.com/alimorgaan/AA-Bridge) — GPL-3.0
+  - opencardev/aasdk (https://github.com/opencardev/aasdk) — GPL-3.0 (AAP protobuf
+    definitions and head-unit certificate provenance)
+
+Under the terms of GPL-3.0 (see LICENSE), the source code of `dev.wuling.essentials`
+is published under GPL-3.0.
+
+2. Build-Time Extraction Toolchain (Not Bundled in Source Control)
+------------------------------------------------------------------
+When building a full local APK with the user-supplied vendor APK, `tools/vendor_sdk.py`
+downloads and hash-verifies the following build tools into gitignored `tools/cache/`:
+
+  - Apktool 2.11.1 (Apache-2.0) — resource decoding only
+  - smali/dexlib2 2.5.2 & util 2.5.2 (BSD-3-Clause) — DEX filtering and hook insertion
+  - Google Guava 31.1-jre & JSR-305 3.0.2 (Apache-2.0) — dexlib2 runtime dependencies
+
+3. Proprietary Vendor Binary & Credential Boundary
+--------------------------------------------------
+This repository contains ZERO proprietary binaries, DEX bytecode, proprietary resources,
+native `.so` libraries, Wuling/PATEO/QingLink credentials, or third-party TLS key
+material (`headunit.crt` / `headunit.key`).
+
+Local builds that combine this GPL-3.0 source repository with a user-supplied
+`mywuling_original.apk` are strictly for PERSONAL LOCAL USE ONLY and MUST NOT
+be redistributed as combined binaries or APKs.
+
+4. Roadmap Notice
+-----------------
+See `ROADMAP.md` for the ongoing clean-room reverse-engineering effort to replace all
+vendored PATEO/QingLink/Wuling binary components with original open-source Kotlin/Java
+protocol implementations.

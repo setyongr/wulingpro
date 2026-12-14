@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug-only read-only OTA metadata probe. DUMP restricts it to
+             adb shell/root; no OTA download, confirmation or vehicle message. -->
+        <receiver
+            android:name=".OtaProbeReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="dev.wuling.essentials.action.PROBE_OTA" />
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name=".CastControlActivity"
+            android:exported="true"
+            android:label="Cast control (debug)"
+            android:permission="android.permission.DUMP" />
+        <receiver
+            android:name=".CastProbeReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="dev.wuling.essentials.action.PROBE_TOUCH" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
